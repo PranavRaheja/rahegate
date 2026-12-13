@@ -20,6 +20,28 @@ resource behind boundaries that don't depend on the detection or the AI being ri
 - **Independent verification:** a *different*, read-only role confirms the result.
 - **Write-once audit:** S3 Object Lock, plus CloudTrail session names that carry the approval ID.
 
+## Why not AWS Config + SSM Automation?
+
+AWS Config and SSM Automation already cover many standard detection and remediation
+use cases. SSM also supports manual approval through `aws:approve`.
+
+RaheGate explores a different problem: enforcing authorization independently of
+the system that produces a finding or recommends a change.
+
+- Approvals are bound to specific evidence and consumed atomically.
+- Live resource state is checked again immediately before remediation.
+- Imported findings and AI recommendations cannot authorize changes.
+- Separate IAM roles execute and independently verify the remediation.
+- Approval records can be correlated with CloudTrail and Object Lock audit records.
+
+These guarantees can also be implemented using custom AWS-native automation.
+RaheGate is a reference implementation of that security model, not a replacement
+for AWS Config or Systems Manager.
+
+References:
+[AWS Config remediation](https://docs.aws.amazon.com/config/latest/developerguide/setup-autoremediation.html) |
+[SSM Automation approvals](https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-action-approve.html)
+
 ## Architecture
 
 ```mermaid
