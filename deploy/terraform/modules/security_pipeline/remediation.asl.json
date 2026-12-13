@@ -1,0 +1,76 @@
+{
+  "Comment": "Approval-gated S3 Public Access Block remediation with independent verification. Executed in tests by tests/asl_runner.py.",
+  "StartAt": "Preflight",
+  "States": {
+    "Preflight": {
+      "Type": "Task",
+      "Resource": "${preflight_arn}",
+      "ResultPath": "$.preflight",
+      "Retry": [{"ErrorEquals": ["Lambda.ServiceException", "Lambda.AWSLambdaException", "Lambda.SdkClientException", "Lambda.TooManyRequestsException"], "IntervalSeconds": 2, "MaxAttempts": 3, "BackoffRate": 2}],
+      "Next": "CheckEligibility"
+    },
+    "CheckEligibility": {
+      "Type": "Choice",
+      "Choices": [{"Variable": "$.preflight.eligible", "BooleanEquals": true, "Next": "RequestApproval"}],
+      "Default": "RecordIneligible"
+    },
+    "RequestApproval": {
+      "Type": "Task",
+      "Resource": "arn:${partition}:states:::lambda:invoke.waitForTaskToken",
+      "Parameters": {
+        "FunctionName": "${request_approval_arn}",
+        "Payload": {
+          "finding_id.$": "$.finding_id",
+          "request_id.$": "$.request_id",
+          "preflight.$": "$.preflight",
+          "execution_arn.$": "$$.Execution.Id",
+          "task_token.$": "$$.Task.Token"
+        }
+      },
+      "TimeoutSeconds": ${approval_timeout_seconds},
+      "ResultPath": "$.approval",
+      "Catch": [
+        {"ErrorEquals": ["States.Timeout"], "ResultPath": "$.error", "Next": "RecordExpired"},
+        {"ErrorEquals": ["ApprovalRejected"], "ResultPath": "$.error", "Next": "RecordRejected"},
+        {"ErrorEquals": ["RequestInvalid"], "ResultPath": "$.error", "Next": "RecordDenied"},
+        {"ErrorEquals": ["States.ALL"], "ResultPath": "$.error", "Next": "RecordFailed"}
+      ],
+      "Next": "Execute"
+    },
+    "Execute": {
+      "Type": "Task",
+      "Resource": "${execute_arn}",
+      "Parameters": {"finding_id.$": "$.finding_id", "approval.$": "$.approval"},
+      "ResultPath": "$.execution",
+      "Retry": [{"ErrorEquals": ["Lambda.TooManyRequestsException"], "IntervalSeconds": 2, "MaxAttempts": 3, "BackoffRate": 2}],
+      "Catch": [
+        {"ErrorEquals": ["RemediationDenied"], "ResultPath": "$.error", "Next": "RecordDenied"},
+        {"ErrorEquals": ["States.ALL"], "ResultPath": "$.error", "Next": "RecordFailed"}
+      ],
+      "Next": "Verify"
+    },
+    "Verify": {
+      "Type": "Task",
+      "Resource": "${verify_arn}",
+      "Parameters": {"finding_id.$": "$.finding_id", "execution.$": "$.execution"},
+      "ResultPath": "$.verification",
+      "Retry": [
+        {"ErrorEquals": ["VerificationPending"], "IntervalSeconds": 5, "MaxAttempts": 4, "BackoffRate": 2},
+        {"ErrorEquals": ["Lambda.ServiceException", "Lambda.AWSLambdaException", "Lambda.SdkClientException", "Lambda.TooManyRequestsException"], "IntervalSeconds": 2, "MaxAttempts": 3, "BackoffRate": 2}
+      ],
+      "Catch": [{"ErrorEquals": ["States.ALL"], "ResultPath": "$.error", "Next": "RecordFailed"}],
+      "Next": "Remediated"
+    },
+    "RecordIneligible": {"Type": "Task", "Resource": "${record_outcome_arn}", "Parameters": {"outcome": "INELIGIBLE", "state.$": "$"}, "ResultPath": null, "Next": "NotEligible"},
+    "RecordExpired": {"Type": "Task", "Resource": "${record_outcome_arn}", "Parameters": {"outcome": "EXPIRED", "state.$": "$"}, "ResultPath": null, "Next": "ApprovalExpired"},
+    "RecordRejected": {"Type": "Task", "Resource": "${record_outcome_arn}", "Parameters": {"outcome": "REJECTED", "state.$": "$"}, "ResultPath": null, "Next": "ApprovalRejected"},
+    "RecordDenied": {"Type": "Task", "Resource": "${record_outcome_arn}", "Parameters": {"outcome": "DENIED", "state.$": "$"}, "ResultPath": null, "Next": "RemediationDenied"},
+    "RecordFailed": {"Type": "Task", "Resource": "${record_outcome_arn}", "Parameters": {"outcome": "FAILED", "state.$": "$"}, "ResultPath": null, "Next": "RemediationFailed"},
+    "Remediated": {"Type": "Succeed"},
+    "NotEligible": {"Type": "Succeed"},
+    "ApprovalExpired": {"Type": "Succeed"},
+    "ApprovalRejected": {"Type": "Succeed"},
+    "RemediationDenied": {"Type": "Fail", "Error": "RemediationDenied", "Cause": "A deterministic guardrail refused the change"},
+    "RemediationFailed": {"Type": "Fail", "Error": "RemediationFailed", "Cause": "Execution or verification failed"}
+  }
+}

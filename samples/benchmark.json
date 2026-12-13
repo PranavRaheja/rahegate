@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "mode": "synthetic_posture",
+  "generated_at": "2026-12-13T00:25:10+00:00",
+  "scenario_count": 20,
+  "passed": 20,
+  "negative_cases": 10,
+  "true_positives": 12,
+  "false_positives": 0,
+  "false_negatives": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "repetitions_per_case": 30,
+  "timed_evaluations": 600,
+  "p50_ms": 0.0096,
+  "p95_ms": 0.0339,
+  "detector_evaluations_per_second": 89960.4,
+  "scope": "Local detector calls only; excludes AWS API latency, cloud workflows, model inference and deployment. Hand-labeled synthetic dataset, not a general accuracy estimate.",
+  "cases": [
+    {
+      "name": "Bucket guardrail incomplete",
+      "expected": [
+        [
+          "S3_PAB_INCOMPLETE",
+          "fixture-bucket"
+        ]
+      ],
+      "observed": [
+        [
+          "S3_PAB_INCOMPLETE",
+          "fixture-bucket"
+        ]
+      ],
+      "passed": true,
+      "kind": "positive"
+    },
+    {
+      "name": "Bucket guardrail complete",
+      "expected": [],
+      "observed": [],
+      "passed": true,
+      "kind": "negative"
+    },
+    {
+      "name": "Account guardrail incomplete",
+      "expected": [
+        [
+          "S3_ACCOUNT_PAB_INCOMPLETE",
+          "account:111122223333"
+        ]
+      ],
+      "observed": [
+        [
+          "S3_ACCOUNT_PAB_INCOMPLETE",
+          "account:111122223333"
+        ]
+      ],
+      "passed": true,
+      "kind": "positive"
+    },
+    {
+      "name": "Account guardrail complete",
+      "expected": [],
+      "observed": [],
+      "passed": true,
+      "kind": "negative"
+    },
+    {
+      "name": "Account mitigates bucket gap",
+      "expected": [
+        [
+          "S3_PAB_INCOMPLETE",
+          "fixture-bucket"
+        ]
+      ],
+      "observed": [
+        [
+          "S3_PAB_INCOMPLETE",
+          "fixture-bucket"
+        ]
+      ],
+      "passed": true,
+      "kind": "positive"
+    },
+    {
+      "name": "Open SSH ipv4",
+      "expected": [
+        [
+          "EC2_WORLD_SSH",
+          "sg-example"
+        ]
+      ],
+      "observed": [
+        [
+          "EC2_WORLD_SSH",
+          "sg-example"
+        ]
+      ],
+      "passed": true,
+      "kind": "positive"
+    },
+    {
+      "name": "Restricted SSH ipv4",
+      "expected": [],
+      "observed": [],
+      "passed": true,
+      "kind": "negative"
+    },
+    {
+      "name": "Open RDP ipv6",
+      "expected": [
+        [
+          "EC2_WORLD_RDP",
+          "sg-example"
+        ]
+      ],
+      "observed": [
+        [
+          "EC2_WORLD_RDP",
+          "sg-example"
+        ]
+      ],
+      "passed": true,
+      "kind": "positive"
+    },
+    {
+      "name": "Restricted RDP ipv6",
+      "expected": [],
+      "observed": [],
+      "passed": true,
+      "kind": "negative"
+    },
+    {
+      "name": "Open SSH via port range",
+      "expected": [
+        [
+          "EC2_WORLD_SSH",
+          "sg-example"
+        ]
+      ],
+      "observed": [
+        [
+          "EC2_WORLD_SSH",
+          "sg-example"
+        ]
+      ],
+      "passed": true,
+      "kind": "positive"
+    },
+    {
+      "name": "UDP is not TCP SSH",
+      "expected": [],
+      "observed": [],
+      "passed": true,
+      "kind": "negative"
+    },
+    {
+      "name": "Active key 91 days",
+      "expected": [
+        [
+          "IAM_OLD_ACTIVE_KEY",
+          "fixture-key"
+        ]
+      ],
+      "observed": [
+        [
+          "IAM_OLD_ACTIVE_KEY",
+          "fixture-key"
+        ]
+      ],
+      "passed": true,
+      "kind": "positive"
+    },
+    {
+      "name": "Active key exactly 90 days",
+      "expected": [],
+      "observed": [],
+      "passed": true,
+      "kind": "negative"
+    },
+    {
+      "name": "Inactive old key",
+      "expected": [],
+      "observed": [],
+      "passed": true,
+      "kind": "negative"
+    },
+    {
+      "name": "Public RDS",
+      "expected": [
+        [
+          "RDS_PUBLIC_ACCESS",
+          "fixture-db"
+        ]
+      ],
+      "observed": [
+        [
+          "RDS_PUBLIC_ACCESS",
+          "fixture-db"
+        ]
+      ],
+      "passed": true,
+      "kind": "positive"
+    },
+    {
+      "name": "Private RDS",
+      "expected": [],
+      "observed": [],
+      "passed": true,
+      "kind": "negative"
+    },
+    {
+      "name": "No multi-region trail",
+      "expected": [
+        [
+          "CLOUDTRAIL_NO_MULTI_REGION",
+          "account:111122223333"
+        ]
+      ],
+      "observed": [
+        [
+          "CLOUDTRAIL_NO_MULTI_REGION",
+          "account:111122223333"
+        ]
+      ],
+      "passed": true,
+      "kind": "positive"
+    },
+    {
+      "name": "Multi-region trail exists",
+      "expected": [],
+      "observed": [],
+      "passed": true,
+      "kind": "negative"
+    },
+    {
+      "name": "Missing optional data",
+      "expected": [],
+      "observed": [],
+      "passed": true,
+      "kind": "negative"
+    },
+    {
+      "name": "Mixed independent controls",
+      "expected": [
+        [
+          "EC2_WORLD_SSH",
+          "sg-example"
+        ],
+        [
+          "RDS_PUBLIC_ACCESS",
+          "fixture-db"
+        ],
+        [
+          "S3_PAB_INCOMPLETE",
+          "fixture-bucket"
+        ]
+      ],
+      "observed": [
+        [
+          "EC2_WORLD_SSH",
+          "sg-example"
+        ],
+        [
+          "RDS_PUBLIC_ACCESS",
+          "fixture-db"
+        ],
+        [
+          "S3_PAB_INCOMPLETE",
+          "fixture-bucket"
+        ]
+      ],
+      "passed": true,
+      "kind": "positive"
+    }
+  ]
+}

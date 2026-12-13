@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{{CSP_HASH}}'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>RaheGate: Cloud Security</title><style>{{CSS}}</style></head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="mark" aria-hidden="true">R<span></span></div><div><strong>rahegate<span>.</span></strong><small>Cloud security</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav aria-label="Workspace"><button data-page="overview" class="active"><span class="nav-icon">▦</span> Overview</button><button data-page="findings"><span class="nav-icon">◎</span> Findings <span class="nav-count" id="nav-count"></span></button><button data-page="remediation"><span class="nav-icon">+</span> Remediation</button><button data-page="audit"><span class="nav-icon">≡</span> Audit trail</button><button data-page="cloudtrail"><span class="nav-icon">≋</span> CloudTrail</button><button data-page="evaluation"><span class="nav-icon">≋</span> Evaluation</button></nav>
+  <div class="sidebar-foot"><div class="live-dot"></div><div><strong>Read-only workspace</strong><small>No AWS actions available</small></div></div>
+</aside>
+<main><header class="topbar"><div class="crumb">Workspace <span>/</span> <strong id="breadcrumb">Overview</strong></div><div class="top-actions"><div id="mode" class="mode"></div><button type="button" id="theme-toggle" class="action-btn" aria-pressed="false">Dark mode</button></div></header>
+<div class="content" id="content"></div><footer class="footer">RaheGate <span>·</span> Local snapshot viewer <span>·</span> No production SLA claims</footer></main>
+</div>
+<dialog id="detail" aria-labelledby="detail-title"><div class="drawer-head"><div><div class="eyebrow">FINDING DETAILS</div><h2 id="detail-title"></h2></div><button id="close-detail" class="close" aria-label="Close details">×</button></div><div id="detail-body" class="drawer-body"></div></dialog>
+<script type="application/json" id="snapshot">{{DATA}}</script><script>{{JS}}</script>
+</body></html>

@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rahegate"
+version = "0.5.0"
+description = "RaheGate: AWS detection with approval-gated, independently verified remediation"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{name = "Pranav Raheja"}]
+dependencies = []
+
+[project.optional-dependencies]
+aws = ["boto3>=1.34,<2"]
+agent = ["deepagents>=0.7,<1", "langchain-openai>=1,<2"]
+dev = ["pytest>=8,<10", "boto3>=1.34,<2", "moto[s3,sts,dynamodb,sqs]>=5,<6"]
+
+[project.scripts]
+rahegate = "rahegate.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+rahegate = ["data/runbooks/*.md", "data/fixtures/*.json", "data/dashboard/*.html", "data/dashboard/*.css", "data/dashboard/*.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110

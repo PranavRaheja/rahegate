@@ -1,0 +1,4 @@
+{
+  "version": "0", "id": "00000000-0000-4000-8000-000000000001", "detail-type": "Security Hub Findings - Imported", "source": "aws.securityhub", "account": "111122223333", "region": "us-east-1",
+  "detail": {"findings": [{"Id":"arn:aws:securityhub:us-east-1:111122223333:security-control/S3.8/finding/demo", "AwsAccountId":"111122223333", "Region":"us-east-1", "Title":"S3 Block Public Access should be enabled", "Description":"Bucket public access block check failed", "Severity":{"Label":"HIGH"}, "Compliance":{"Status":"FAILED", "SecurityControlId":"S3.8"}, "Resources":[{"Type":"AwsS3Bucket","Id":"arn:aws:s3:::rahegate-demo-artifacts"}], "UpdatedAt":"2026-11-03T00:00:00Z"}]}
+}

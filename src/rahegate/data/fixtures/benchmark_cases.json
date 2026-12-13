@@ -1,0 +1,473 @@
+{
+  "description": "Hand-labeled synthetic policy snapshots. Positive labels are expected control/resource pairs; empty lists represent negative scenarios.",
+  "cases": [
+    {
+      "name": "Bucket guardrail incomplete",
+      "snapshot": {
+        "account_id": "111122223333",
+        "region": "us-east-1",
+        "origin": "fixture",
+        "s3_buckets": [
+          {
+            "name": "fixture-bucket",
+            "public_access_block": {
+              "BlockPublicAcls": true,
+              "IgnorePublicAcls": true,
+              "BlockPublicPolicy": true,
+              "RestrictPublicBuckets": false
+            }
+          }
+        ]
+      },
+      "expected": [
+        {
+          "control_id": "S3_PAB_INCOMPLETE",
+          "resource_id": "fixture-bucket"
+        }
+      ]
+    },
+    {
+      "name": "Bucket guardrail complete",
+      "snapshot": {
+        "account_id": "111122223333",
+        "region": "us-east-1",
+        "origin": "fixture",
+        "s3_buckets": [
+          {
+            "name": "fixture-bucket",
+            "public_access_block": {
+              "BlockPublicAcls": true,
+              "IgnorePublicAcls": true,
+              "BlockPublicPolicy": true,
+              "RestrictPublicBuckets": true
+            }
+          }
+        ]
+      },
+      "expected": []
+    },
+    {
+      "name": "Account guardrail incomplete",
+      "snapshot": {
+        "account_id": "111122223333",
+        "region": "us-east-1",
+        "origin": "fixture",
+        "account_public_access_block": {
+          "BlockPublicAcls": true,
+          "IgnorePublicAcls": true,
+          "BlockPublicPolicy": true,
+          "RestrictPublicBuckets": false
+        }
+      },
+      "expected": [
+        {
+          "control_id": "S3_ACCOUNT_PAB_INCOMPLETE",
+          "resource_id": "account:111122223333"
+        }
+      ]
+    },
+    {
+      "name": "Account guardrail complete",
+      "snapshot": {
+        "account_id": "111122223333",
+        "region": "us-east-1",
+        "origin": "fixture",
+        "account_public_access_block": {
+          "BlockPublicAcls": true,
+          "IgnorePublicAcls": true,
+          "BlockPublicPolicy": true,
+          "RestrictPublicBuckets": true
+        }
+      },
+      "expected": []
+    },
+    {
+      "name": "Account mitigates bucket gap",
+      "snapshot": {
+        "account_id": "111122223333",
+        "region": "us-east-1",
+        "origin": "fixture",
+        "s3_buckets": [
+          {
+            "name": "fixture-bucket",
+            "public_access_block": {
+              "BlockPublicAcls": true,
+              "IgnorePublicAcls": true,
+              "BlockPublicPolicy": true,
+              "RestrictPublicBuckets": false
+            }
+          }
+        ],
+        "account_public_access_block": {
+          "BlockPublicAcls": true,
+          "IgnorePublicAcls": true,
+          "BlockPublicPolicy": true,
+          "RestrictPublicBuckets": true
+        }
+      },
+      "expected": [
+        {
+          "control_id": "S3_PAB_INCOMPLETE",
+          "resource_id": "fixture-bucket"
+        }
+      ]
+    },
+    {
+      "name": "Open SSH ipv4",
+      "snapshot": {
+        "account_id": "111122223333",
+        "region": "us-east-1",
+        "origin": "fixture",
+        "security_groups": [
+          {
+            "group_id": "sg-example",
+            "ip_permissions": [
+              {
+                "IpProtocol": "tcp",
+                "FromPort": 22,
+                "ToPort": 22,
+                "IpRanges": [
+                  {
+                    "CidrIp": "0.0.0.0/0"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": [
+        {
+          "control_id": "EC2_WORLD_SSH",
+          "resource_id": "sg-example"
+        }
+      ]
+    },
+    {
+      "name": "Restricted SSH ipv4",
+      "snapshot": {
+        "account_id": "111122223333",
+        "region": "us-east-1",
+        "origin": "fixture",
+        "security_groups": [
+          {
+            "group_id": "sg-example",
+            "ip_permissions": [
+              {
+                "IpProtocol": "tcp",
+                "FromPort": 22,
+                "ToPort": 22,
+                "IpRanges": [
+                  {
+                    "CidrIp": "10.0.0.0/8"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": []
+    },
+    {
+      "name": "Open RDP ipv6",
+      "snapshot": {
+        "account_id": "111122223333",
+        "region": "us-east-1",
+        "origin": "fixture",
+        "security_groups": [
+          {
+            "group_id": "sg-example",
+            "ip_permissions": [
+              {
+                "IpProtocol": "tcp",
+                "FromPort": 3389,
+                "ToPort": 3389,
+                "Ipv6Ranges": [
+                  {
+                    "CidrIpv6": "::/0"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": [
+        {
+          "control_id": "EC2_WORLD_RDP",
+          "resource_id": "sg-example"
+        }
+      ]
+    },
+    {
+      "name": "Restricted RDP ipv6",
+      "snapshot": {
+        "account_id": "111122223333",
+        "region": "us-east-1",
+        "origin": "fixture",
+        "security_groups": [
+          {
+            "group_id": "sg-example",
+            "ip_permissions": [
+              {
+                "IpProtocol": "tcp",
+                "FromPort": 3389,
+                "ToPort": 3389,
+                "Ipv6Ranges": [
+                  {
+                    "CidrIpv6": "2001:db8::/32"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": []
+    },
+    {
+      "name": "Open SSH via port range",
+      "snapshot": {
+        "account_id": "111122223333",
+        "region": "us-east-1",
+        "origin": "fixture",
+        "security_groups": [
+          {
+            "group_id": "sg-example",
+            "ip_permissions": [
+              {
+                "IpProtocol": "tcp",
+                "FromPort": 20,
+                "ToPort": 25,
+                "IpRanges": [
+                  {
+                    "CidrIp": "0.0.0.0/0"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": [
+        {
+          "control_id": "EC2_WORLD_SSH",
+          "resource_id": "sg-example"
+        }
+      ]
+    },
+    {
+      "name": "UDP is not TCP SSH",
+      "snapshot": {
+        "account_id": "111122223333",
+        "region": "us-east-1",
+        "origin": "fixture",
+        "security_groups": [
+          {
+            "group_id": "sg-example",
+            "ip_permissions": [
+              {
+                "IpProtocol": "udp",
+                "FromPort": 22,
+                "ToPort": 22,
+                "IpRanges": [
+                  {
+                    "CidrIp": "0.0.0.0/0"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": []
+    },
+    {
+      "name": "Active key 91 days",
+      "snapshot": {
+        "account_id": "111122223333",
+        "region": "us-east-1",
+        "origin": "fixture",
+        "iam_keys": [
+          {
+            "access_key_id": "fixture-key",
+            "status": "Active",
+            "age_days": 91
+          }
+        ]
+      },
+      "expected": [
+        {
+          "control_id": "IAM_OLD_ACTIVE_KEY",
+          "resource_id": "fixture-key"
+        }
+      ]
+    },
+    {
+      "name": "Active key exactly 90 days",
+      "snapshot": {
+        "account_id": "111122223333",
+        "region": "us-east-1",
+        "origin": "fixture",
+        "iam_keys": [
+          {
+            "access_key_id": "fixture-key",
+            "status": "Active",
+            "age_days": 90
+          }
+        ]
+      },
+      "expected": []
+    },
+    {
+      "name": "Inactive old key",
+      "snapshot": {
+        "account_id": "111122223333",
+        "region": "us-east-1",
+        "origin": "fixture",
+        "iam_keys": [
+          {
+            "access_key_id": "fixture-key",
+            "status": "Inactive",
+            "age_days": 400
+          }
+        ]
+      },
+      "expected": []
+    },
+    {
+      "name": "Public RDS",
+      "snapshot": {
+        "account_id": "111122223333",
+        "region": "us-east-1",
+        "origin": "fixture",
+        "rds_instances": [
+          {
+            "db_instance_id": "fixture-db",
+            "publicly_accessible": true
+          }
+        ]
+      },
+      "expected": [
+        {
+          "control_id": "RDS_PUBLIC_ACCESS",
+          "resource_id": "fixture-db"
+        }
+      ]
+    },
+    {
+      "name": "Private RDS",
+      "snapshot": {
+        "account_id": "111122223333",
+        "region": "us-east-1",
+        "origin": "fixture",
+        "rds_instances": [
+          {
+            "db_instance_id": "fixture-db",
+            "publicly_accessible": false
+          }
+        ]
+      },
+      "expected": []
+    },
+    {
+      "name": "No multi-region trail",
+      "snapshot": {
+        "account_id": "111122223333",
+        "region": "us-east-1",
+        "origin": "fixture",
+        "cloudtrail_trails": [
+          {
+            "is_multi_region": false
+          }
+        ]
+      },
+      "expected": [
+        {
+          "control_id": "CLOUDTRAIL_NO_MULTI_REGION",
+          "resource_id": "account:111122223333"
+        }
+      ]
+    },
+    {
+      "name": "Multi-region trail exists",
+      "snapshot": {
+        "account_id": "111122223333",
+        "region": "us-east-1",
+        "origin": "fixture",
+        "cloudtrail_trails": [
+          {
+            "is_multi_region": true
+          }
+        ]
+      },
+      "expected": []
+    },
+    {
+      "name": "Missing optional data",
+      "snapshot": {
+        "account_id": "111122223333",
+        "region": "us-east-1",
+        "origin": "fixture"
+      },
+      "expected": []
+    },
+    {
+      "name": "Mixed independent controls",
+      "snapshot": {
+        "account_id": "111122223333",
+        "region": "us-east-1",
+        "origin": "fixture",
+        "s3_buckets": [
+          {
+            "name": "fixture-bucket",
+            "public_access_block": {
+              "BlockPublicAcls": true,
+              "IgnorePublicAcls": true,
+              "BlockPublicPolicy": true,
+              "RestrictPublicBuckets": false
+            }
+          }
+        ],
+        "security_groups": [
+          {
+            "group_id": "sg-example",
+            "ip_permissions": [
+              {
+                "IpProtocol": "tcp",
+                "FromPort": 22,
+                "ToPort": 22,
+                "IpRanges": [
+                  {
+                    "CidrIp": "0.0.0.0/0"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "rds_instances": [
+          {
+            "db_instance_id": "fixture-db",
+            "publicly_accessible": true
+          }
+        ]
+      },
+      "expected": [
+        {
+          "control_id": "S3_PAB_INCOMPLETE",
+          "resource_id": "fixture-bucket"
+        },
+        {
+          "control_id": "EC2_WORLD_SSH",
+          "resource_id": "sg-example"
+        },
+        {
+          "control_id": "RDS_PUBLIC_ACCESS",
+          "resource_id": "fixture-db"
+        }
+      ]
+    }
+  ]
+}

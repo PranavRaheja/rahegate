@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "mode": "offline_cloudtrail",
+  "records_received": 14,
+  "unique_events": 13,
+  "duplicates": 1,
+  "invalid": 0,
+  "ignored": 0,
+  "alert_count": 4,
+  "alerts": [
+    {
+      "rule": "CT_IAM_POLICY_CHANGE",
+      "severity": "HIGH",
+      "reason": "Successful sensitive IAM policy change; inspect policy and change ticket.",
+      "account": "111122223333",
+      "actor": "arn:aws:iam::111122223333:user/analyst",
+      "first_seen": "2026-01-01T12:00:00+00:00",
+      "last_seen": "2026-01-01T12:00:00+00:00",
+      "event_ids": [
+        "demo-001"
+      ],
+      "event_names": [
+        "AttachRolePolicy"
+      ],
+      "regions": [
+        "us-east-1"
+      ],
+      "remediation_allowed": false
+    },
+    {
+      "rule": "CT_LOGGING_CHANGE",
+      "severity": "HIGH",
+      "reason": "Successful logging disruption; confirm authorization and coverage.",
+      "account": "111122223333",
+      "actor": "arn:aws:iam::111122223333:user/analyst",
+      "first_seen": "2026-01-01T12:01:00+00:00",
+      "last_seen": "2026-01-01T12:01:00+00:00",
+      "event_ids": [
+        "demo-002"
+      ],
+      "event_names": [
+        "StopLogging"
+      ],
+      "regions": [
+        "us-east-1"
+      ],
+      "remediation_allowed": false
+    },
+    {
+      "rule": "CT_ROOT_API",
+      "severity": "HIGH",
+      "reason": "Successful root API activity; verify expected use.",
+      "account": "111122223333",
+      "actor": "arn:aws:iam::111122223333:root",
+      "first_seen": "2026-01-01T12:02:00+00:00",
+      "last_seen": "2026-01-01T12:02:00+00:00",
+      "event_ids": [
+        "demo-003"
+      ],
+      "event_names": [
+        "ListBuckets"
+      ],
+      "regions": [
+        "us-east-1"
+      ],
+      "remediation_allowed": false
+    },
+    {
+      "rule": "CT_IAM_DENIED_BURST",
+      "severity": "MEDIUM",
+      "reason": "Three denied IAM API calls by the same actor/account within five minutes.",
+      "account": "111122223333",
+      "actor": "arn:aws:iam::111122223333:user/service-a",
+      "first_seen": "2026-01-01T12:03:00+00:00",
+      "last_seen": "2026-01-01T12:05:00+00:00",
+      "event_ids": [
+        "demo-004",
+        "demo-005",
+        "demo-006"
+      ],
+      "event_names": [
+        "ListRoles",
+        "GetRole",
+        "ListPolicies"
+      ],
+      "regions": [
+        "us-east-1"
+      ],
+      "remediation_allowed": false
+    }
+  ],
+  "elapsed_ms": 0.2335,
+  "scope": "Single offline batch; unverified input provenance; triage only; no AWS calls or writes. Alerts are investigation signals, not confirmed compromises.",
+  "evaluation": {
+    "expected_alerts": 4,
+    "true_positives": 4,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "matched": true,
+    "scope": "One authored synthetic batch, not a general accuracy estimate."
+  }
+}

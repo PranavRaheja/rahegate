@@ -1,0 +1,62 @@
+{
+  "cloudtrail": "artifacts/demo/cloudtrail.json",
+  "cloudtrail_alerts": 4,
+  "benchmark": "artifacts/demo/benchmark.json",
+  "dashboard": "artifacts/demo/dashboard.html",
+  "demo_only": true,
+  "aws_mutations": 0,
+  "source": "demo_resources.json",
+  "findings": 6,
+  "triage": {
+    "finding_id": "b96ca68f9b3280b6196f884c",
+    "priority": "P1",
+    "recommended_owner": "Cloud Security / Resource Owner",
+    "automation_eligible": true,
+    "runbook": "S3_PAB_INCOMPLETE.md",
+    "investigation_steps": "# S3_PAB_INCOMPLETE: public access guardrail\n\n## Scope\nA bucket-level S3 Public Access Block flag is false or missing. This is a posture gap, **not proof** that a bucket is publicly accessible. Effective exposure also depends on account-level controls and bucket policies.\n\n## Investigation\n1. Identify bucket owner and intended use (website hosting and cross-account access are common exceptions).\n2. Check account-level Public Access Block and bucket policy/access points.\n3. Determine whether enabling all four flags would break a supported workflow.\n4. Confirm permitted account, resource, and signed-off change window.\n\n## Remediation\nApply all four S3 bucket PublicAccessBlock options only after explicit authorization. This can affect website or external access. Retain a record of the previous configuration.\n\n## Verify\nRead bucket public access block configuration again. Confirm all four are true. Document whether functionality was impacted.\n\n## Rollback\nManual restoration of the recorded prior configuration under a separately approved change. Do not perform automatic rollback when a bucket may now contain more sensitive data.\n",
+    "disclaimer": "Priority is a triage heuristic, not proof of exploitation. A human approves all live changes."
+  },
+  "synthetic_remediation": {
+    "outcome": "SUCCESS",
+    "verified": true,
+    "before": {
+      "BlockPublicAcls": false,
+      "IgnorePublicAcls": false,
+      "BlockPublicPolicy": true,
+      "RestrictPublicBuckets": false
+    },
+    "after": {
+      "BlockPublicAcls": true,
+      "IgnorePublicAcls": true,
+      "BlockPublicPolicy": true,
+      "RestrictPublicBuckets": true
+    }
+  },
+  "metrics": {
+    "total_findings": 6,
+    "open_findings": 5,
+    "resolved_findings": 1,
+    "by_severity": {
+      "CRITICAL": 0,
+      "HIGH": 3,
+      "MEDIUM": 3,
+      "LOW": 0,
+      "INFORMATIONAL": 0
+    },
+    "remediation_successes": 1,
+    "remediation_failures": 0,
+    "remediation_success_rate": 1.0,
+    "mean_minutes_to_verified_resolution": 0.0,
+    "total_observations": 6,
+    "reviewed_findings": 0,
+    "confirmed_false_positives": 0,
+    "reviewed_false_positive_rate": null,
+    "rule_based_triage_runs": 1,
+    "mean_rule_based_triage_latency_ms": 0.41,
+    "audit_events": 9
+  },
+  "audit_valid": true,
+  "report": "artifacts/demo/report.html",
+  "state": "artifacts/demo/fixture_state.json",
+  "database": "artifacts/demo/rahegate.db"
+}

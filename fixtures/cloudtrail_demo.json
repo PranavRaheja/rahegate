@@ -1,0 +1,224 @@
+{
+  "Records": [
+    {
+      "eventID": "demo-005",
+      "eventTime": "2026-01-01T12:04:00+00:00",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "awsRegion": "us-east-1",
+      "recipientAccountId": "111122223333",
+      "userIdentity": {
+        "type": "IAMUser",
+        "accountId": "111122223333",
+        "arn": "arn:aws:iam::111122223333:user/service-a"
+      },
+      "errorCode": "AccessDenied"
+    },
+    {
+      "eventID": "demo-013",
+      "eventTime": "2026-01-01T12:16:00+00:00",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetUser",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "awsRegion": "us-east-1",
+      "recipientAccountId": "111122223333",
+      "userIdentity": {
+        "type": "IAMUser",
+        "accountId": "111122223333",
+        "arn": "arn:aws:iam::111122223333:user/service-b"
+      },
+      "errorCode": "AccessDenied"
+    },
+    {
+      "eventID": "demo-012",
+      "eventTime": "2026-01-01T12:15:00+00:00",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetUser",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "awsRegion": "us-east-1",
+      "recipientAccountId": "111122223333",
+      "userIdentity": {
+        "type": "IAMUser",
+        "accountId": "111122223333",
+        "arn": "arn:aws:iam::111122223333:user/service-b"
+      },
+      "errorCode": "AccessDenied"
+    },
+    {
+      "eventID": "demo-011",
+      "eventTime": "2026-01-01T12:08:00+00:00",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetUser",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "awsRegion": "us-east-1",
+      "recipientAccountId": "444455556666",
+      "userIdentity": {
+        "type": "IAMUser",
+        "accountId": "444455556666",
+        "arn": "arn:aws:iam::444455556666:user/service-b"
+      },
+      "errorCode": "AccessDenied"
+    },
+    {
+      "eventID": "demo-010",
+      "eventTime": "2026-01-01T12:07:00+00:00",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetUser",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "awsRegion": "us-east-1",
+      "recipientAccountId": "111122223333",
+      "userIdentity": {
+        "type": "IAMUser",
+        "accountId": "111122223333",
+        "arn": "arn:aws:iam::111122223333:user/service-b"
+      },
+      "errorCode": "AccessDenied"
+    },
+    {
+      "eventID": "demo-009",
+      "eventTime": "2026-01-01T12:06:00+00:00",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "awsRegion": "us-east-1",
+      "recipientAccountId": "111122223333",
+      "userIdentity": {
+        "type": "IAMUser",
+        "accountId": "111122223333",
+        "arn": "arn:aws:iam::111122223333:user/analyst"
+      }
+    },
+    {
+      "eventID": "demo-008",
+      "eventTime": "2026-01-01T12:06:00+00:00",
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "DeleteTrail",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "awsRegion": "us-east-1",
+      "recipientAccountId": "111122223333",
+      "userIdentity": {
+        "type": "IAMUser",
+        "accountId": "111122223333",
+        "arn": "arn:aws:iam::111122223333:user/analyst"
+      },
+      "errorCode": "AccessDenied"
+    },
+    {
+      "eventID": "demo-007",
+      "eventTime": "2026-01-01T12:06:00+00:00",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "AttachUserPolicy",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "awsRegion": "us-east-1",
+      "recipientAccountId": "111122223333",
+      "userIdentity": {
+        "type": "IAMUser",
+        "accountId": "111122223333",
+        "arn": "arn:aws:iam::111122223333:user/other"
+      },
+      "errorCode": "AccessDenied"
+    },
+    {
+      "eventID": "demo-006",
+      "eventTime": "2026-01-01T12:05:00+00:00",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListPolicies",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "awsRegion": "us-east-1",
+      "recipientAccountId": "111122223333",
+      "userIdentity": {
+        "type": "IAMUser",
+        "accountId": "111122223333",
+        "arn": "arn:aws:iam::111122223333:user/service-a"
+      },
+      "errorCode": "AccessDenied"
+    },
+    {
+      "eventID": "demo-005",
+      "eventTime": "2026-01-01T12:04:00+00:00",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "GetRole",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "awsRegion": "us-east-1",
+      "recipientAccountId": "111122223333",
+      "userIdentity": {
+        "type": "IAMUser",
+        "accountId": "111122223333",
+        "arn": "arn:aws:iam::111122223333:user/service-a"
+      },
+      "errorCode": "AccessDenied"
+    },
+    {
+      "eventID": "demo-004",
+      "eventTime": "2026-01-01T12:03:00+00:00",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListRoles",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "awsRegion": "us-east-1",
+      "recipientAccountId": "111122223333",
+      "userIdentity": {
+        "type": "IAMUser",
+        "accountId": "111122223333",
+        "arn": "arn:aws:iam::111122223333:user/service-a"
+      },
+      "errorCode": "AccessDenied"
+    },
+    {
+      "eventID": "demo-003",
+      "eventTime": "2026-01-01T12:02:00+00:00",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "ListBuckets",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "awsRegion": "us-east-1",
+      "recipientAccountId": "111122223333",
+      "userIdentity": {
+        "type": "Root",
+        "accountId": "111122223333",
+        "arn": "arn:aws:iam::111122223333:root"
+      }
+    },
+    {
+      "eventID": "demo-002",
+      "eventTime": "2026-01-01T12:01:00+00:00",
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "StopLogging",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "awsRegion": "us-east-1",
+      "recipientAccountId": "111122223333",
+      "userIdentity": {
+        "type": "IAMUser",
+        "accountId": "111122223333",
+        "arn": "arn:aws:iam::111122223333:user/analyst"
+      }
+    },
+    {
+      "eventID": "demo-001",
+      "eventTime": "2026-01-01T12:00:00+00:00",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "AttachRolePolicy",
+      "eventType": "AwsApiCall",
+      "eventCategory": "Management",
+      "awsRegion": "us-east-1",
+      "recipientAccountId": "111122223333",
+      "userIdentity": {
+        "type": "IAMUser",
+        "accountId": "111122223333",
+        "arn": "arn:aws:iam::111122223333:user/analyst"
+      }
+    }
+  ]
+}

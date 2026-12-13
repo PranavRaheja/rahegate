@@ -1,0 +1,11 @@
+{
+  "live_remediation_enabled": false,
+  "approval_ttl_minutes": 60,
+  "max_finding_age_hours": 24,
+  "allowed_account_ids": [],
+  "allowed_s3_buckets": [],
+  "require_bucket_opt_in_tag": true,
+  "opt_in_tag_key": "RaheGateAllowRemediate",
+  "opt_in_tag_value": "true",
+  "allowed_control_ids": ["S3_PAB_INCOMPLETE"]
+}

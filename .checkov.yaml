@@ -1,0 +1,17 @@
+# Checkov exceptions for the lab deployment. Each one is a deliberate cost/scope trade-off,
+# not an oversight. Revisit every item before using this outside a disposable sandbox.
+framework:
+  - terraform
+skip-check:
+  # Customer-managed KMS keys ($1/month each + key-policy complexity). AWS-managed encryption is on.
+  - CKV_AWS_119  # DynamoDB CMK (SSE with the AWS-managed key is enabled)
+  - CKV_AWS_158  # CloudWatch Logs CMK (logs contain no secrets; payloads are excluded)
+  - CKV_AWS_145  # S3 KMS default encryption (SSE-S3 AES256 is enabled)
+  # Retention: 14 days of logs; the durable record is the Object Lock audit bucket.
+  - CKV_AWS_338
+  # Audit bucket extras that add cost without changing the lab's threat model.
+  - CKV_AWS_18   # server access logging (would need a second bucket)
+  - CKV_AWS_144  # cross-region replication
+  - CKV2_AWS_62  # event notifications
+  # Checkov does not link the count-indexed public access block to the lab bucket.
+  - CKV2_AWS_6

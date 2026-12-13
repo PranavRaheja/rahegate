@@ -1,0 +1,6 @@
+function remediation(){
+  const supported=data.findings.filter(f=>f.plan.supported || (f.status==="RESOLVED" && f.approval && f.triage.automation_eligible));
+  const rows=supported.map(f=>el("tr","",el("td","",findingLink(f),el("span","subline",f.resource_id)),el("td","",chip(f.status)),el("td","",f.approval ? (f.approval.used?"Consumed":"Recorded"):"Not recorded"),el("td","",f.plan.proposed_action||"N/A"),el("td","",f.resolved_at?formatDate(f.resolved_at):"N/A")));
+  const actions=data.audit.filter(a=>a.event.startsWith("remediation."));
+  return [heading("Remediation","Review recorded proposals and outcomes; the dashboard cannot authorize or execute changes."),notice("Approval records in local mode are not authenticated AWS identities. Use the separate signed cloud API for real AWS approvals."),el("div","cards",metric("Tracked candidates",supported.length,"S3 public access block"),metric("Successful outcomes",m.remediation_successes,"Recorded executions",true),metric("Failed outcomes",m.remediation_failures,"Recorded executions"),metric("Verified resolved",m.resolved_findings,"Finding state")),panel("Remediation candidates","Only implemented controls are listed",table(["Finding","Status","Local approval","Proposed action","Resolved at"],rows)),el("div","",el("br","")),panel("Execution evidence","Recorded audit events",auditTable(actions))];
+}

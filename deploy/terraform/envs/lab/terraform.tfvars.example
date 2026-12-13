@@ -1,0 +1,13 @@
+# Copy to terraform.tfvars (git-ignored). Use AWS IAM Identity Center profiles, never access keys.
+region           = "us-east-1"
+security_profile = "rahegate-security" # security tooling account
+workload_profile = "rahegate-workload" # account being scanned (may equal security_profile)
+
+# IAM users who may assume RaheGateApprover. The trust policy forces the session name to equal the
+# IAM user name, so approvals are attributed to a person AWS vouches for (not a caller-chosen label).
+approver_principal_arns = ["arn:aws:iam::111111111111:user/your-iam-user"]
+
+notification_email   = "you@example.com" # approval requests, alarms and the $5 budget
+monthly_budget_usd   = 5
+approval_ttl_minutes = 60
+enable_security_hub  = false # true starts a 30-day free trial in the workload account

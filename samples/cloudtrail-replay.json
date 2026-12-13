@@ -1,0 +1,14 @@
+{
+  "mode": "synthetic_replay",
+  "copies": 100,
+  "records_received": 1400,
+  "unique_events": 1300,
+  "duplicates": 100,
+  "invalid": 0,
+  "alerts": 400,
+  "expected_alerts": 400,
+  "matched": true,
+  "elapsed_ms": 33.311,
+  "records_per_second": 42028.3,
+  "scope": "Repeated synthetic fixture, local in-memory analysis; no AWS, network, ingestion or persistence latency; not independent accuracy evidence."
+}

@@ -1,0 +1,30 @@
+{
+  "expected": [
+    {
+      "rule": "CT_IAM_POLICY_CHANGE",
+      "event_ids": [
+        "demo-001"
+      ]
+    },
+    {
+      "rule": "CT_LOGGING_CHANGE",
+      "event_ids": [
+        "demo-002"
+      ]
+    },
+    {
+      "rule": "CT_ROOT_API",
+      "event_ids": [
+        "demo-003"
+      ]
+    },
+    {
+      "rule": "CT_IAM_DENIED_BURST",
+      "event_ids": [
+        "demo-004",
+        "demo-005",
+        "demo-006"
+      ]
+    }
+  ]
+}
