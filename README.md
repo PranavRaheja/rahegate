@@ -3,12 +3,8 @@
 **Multi-account AWS security detection with approval-gated, independently verified remediation.
 Findings and AI analysis can inform a change but can never authorize one.**
 
-> **Status (v0.5.0):** Adds offline CloudTrail management-event triage, deduplication, five-minute IAM denial correlation and a replay benchmark. Fully rebranded Python package, modular posture rules, light/dark analyst
-> dashboard, and a reproducible synthetic evaluation. The original v0.2.1 engine was deployed
-> and verified in a personal AWS sandbox on 2026-11-03; the historical evidence is in
-> [docs/case-study-s3.md](docs/case-study-s3.md). This renamed release has not been redeployed.
-> The dashboard is an offline snapshot viewer; live model behavior remains unmeasured.
-> This is a lab-scale reference implementation, not a production service.
+> **Status (v0.5.0):** Local CloudTrail triage, a read-only analyst dashboard and approval-gated S3 remediation.
+> The core pipeline was deployed and tested in a personal AWS sandbox on 2026-11-03 under its earlier name, SentinelOps v0.2.1; see the [case study](docs/case-study-s3.md). RaheGate v0.5.0 has not yet been deployed. Live AI model behavior remains unmeasured.
 
 ## Why this exists
 
@@ -97,8 +93,6 @@ durable event correlation is deployed in this release.
 
 ![RaheGate dashboard preview](docs/images/dashboard.png)
 
-See [the upgrade guide](docs/upgrade.md) for preserving the existing Git history.
-
 Run `make dashboard` from the repository root (Python 3.11+), then open
 `artifacts/demo/dashboard.html`. No server, AWS credentials, paid API, or JavaScript dependencies
 are needed. The viewer uses a consistent read-only SQLite snapshot and runs entirely locally.
@@ -130,14 +124,10 @@ make dashboard
 node scripts/check_dashboard.cjs
 ```
 
-The Python package and CLI are now `rahegate`, with `RAHEGATE_*` environment variables.
-This is a fresh-deployment release: renamed AWS resources and role names must not be applied over
-existing SentinelOps Terraform state. Historical deployment evidence refers to the original engine.
-
 ## Deploy to your own sandbox
 
 A dedicated AWS sandbox (one or two accounts); review billing and budget settings before deployment:
-[deploy/README.md](deploy/README.md). Use the historical [case study](docs/case-study-s3.md) as a reference; names differ in this release.
+[deploy/README.md](deploy/README.md).
 
 ## Detection coverage
 
@@ -163,9 +153,8 @@ object was public; the severity model says so explicitly when the account-level 
 | Workflow | The deployed `remediation.asl.json` executed against the real handlers (approve, reject, timeout, drift, forged, retry exhaustion) | `tests/asl_runner.py` |
 | Test quality | Fourteen security behaviours broken on purpose → each caught | mutation runs (see docs/security.md) |
 | Infrastructure | IAM boundaries, workflow transitions, no retry on Execute, WORM audit | `terraform test` with mocked provider |
-| IaC scanning (historical v0.2.1) | 413 checks passed; exceptions justified in `.checkov.yaml` | CI |
+| IaC scanning | Checkov policy checks; exceptions justified in `.checkov.yaml` | CI |
 | Packaging | Every Lambda handler imports from the exact files Terraform zips | `test_lambda_package.py` |
-| Real AWS (historical v0.2.1) | Deployed (95 resources), 11 live checks incl. attacks, CloudTrail attribution | [`docs/case-study-s3.md`](docs/case-study-s3.md) |
 
 ## CLI
 

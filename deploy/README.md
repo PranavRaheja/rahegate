@@ -3,6 +3,8 @@
 This deploys the multi-account pipeline described in [docs/architecture.md](../docs/architecture.md)
 into accounts **you own**. Two accounts are recommended; one account also works.
 
+Use a fresh Terraform state for RaheGate. Do not apply this configuration over state from an earlier release with different AWS resource identifiers.
+
 | Account | Profile | Contains |
 |---|---|---|
 | Security tooling | `rahegate-security` | Lambdas, Step Functions, DynamoDB, SQS, Object Lock audit bucket, approver role |

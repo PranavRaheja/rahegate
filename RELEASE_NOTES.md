@@ -75,7 +75,7 @@
 - The workflow definition moved to `remediation.asl.json` and is executed in tests.
 - DynamoDB GSI uses `key_schema` (provider 6.71 deprecates `hash_key` there).
 
-**Not yet done:** deployment to a real AWS account (see `docs/case-study-s3.md`); live-model injection results.
+**Status at v0.2.0:** real AWS deployment and live-model injection results had not yet been completed. See `docs/case-study-s3.md` for the later v0.2.1 deployment.
 
 ## 0.1.0
 
